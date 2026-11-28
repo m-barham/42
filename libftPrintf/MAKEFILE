@@ -1,10 +1,16 @@
-SRCS = 
+SRCS = src/ft_printf.c \
+		src/ft_putchar.c \
+		src/ft_decimal.c \
+		src/ft_hex.c \
+		src/ft_string.c \
+		src/ft_unsigned.c \
+		src/ft_pointer_helper.c \
 
 OBJC = $(SRCS:.c=.o)
 
 CC = cc
 NAME = libftprintf.a
-CFLAGS = -Werror -Wall -Wextra
+CFLAGS = -Werror -Wall -Wextra -I.
 
 all: $(NAME)
 $(NAME) : $(OBJC)

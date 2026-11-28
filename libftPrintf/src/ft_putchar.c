@@ -1,8 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putchar.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbahram <mbarham@student.42amman.com>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 20:10:49 by mbahram           #+#    #+#             */
+/*   Updated: 2026/11/28 20:12:56 by mbahram          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-#include "includes/libftprintf.h"
+#include "../includes/ft_printf.h"
 
-size_t	ft_putchar(const char c)
+int	ft_putchar(char c)
 {
-	write(1, &c, 1);
-	return (1);
+	return (write(1, &c, 1));
 }

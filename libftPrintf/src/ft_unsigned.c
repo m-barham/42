@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_unsigned.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbahram <mbarham@student.42amman.com>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 20:11:07 by mbahram           #+#    #+#             */
+/*   Updated: 2026/11/28 20:14:11 by mbahram          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-#include "includes/libftprintf.h"
+#include "../includes/ft_printf.h"
 
-int ft_unsigned(unsigned int n)  // do unsigned method instead of just using decimal because the unsigned took from (0 to 4294967295) an like int 
+int	ft_unsigned(unsigned int n)
 {
-	unsigned int	count;
+	int				count;
 	unsigned int	divisor;
 
 	count = 0;

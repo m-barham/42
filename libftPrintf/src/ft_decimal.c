@@ -1,4 +1,16 @@
-#include "includes/libftprintf.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_decimal.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbahram <mbarham@student.42amman.com>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 20:10:05 by mbahram           #+#    #+#             */
+/*   Updated: 2026/11/28 20:12:19 by mbahram          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/ft_printf.h"
 
 int	ft_decimal(int n)
 {
@@ -19,7 +31,7 @@ int	ft_decimal(int n)
 		divisor *= 10;
 	while (divisor > 0)
 	{
-		ft_putchar((n / divisor ) + '0');
+		ft_putchar((n / divisor) + '0');
 		n = n % divisor;
 		divisor /= 10;
 		count++;
