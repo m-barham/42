@@ -13,14 +13,14 @@
 
 #include "get_next_line_bonus.h"
 
-static char	*ft_free_and_null(char **ptr)
+static char	*ft_free(char **ptr)
 {
 	free(*ptr);
 	*ptr = NULL;
 	return (NULL);
 }
 
-static char	*extract_line(char **saved)
+static char	*ft_cut(char **saved)
 {
 	char	*line;
 	char	*rest;
@@ -34,18 +34,18 @@ static char	*extract_line(char **saved)
 	line = ft_substr(*saved, 0, i);
 	if (!line || (*saved)[i] == '\0')
 	{
-		ft_free_and_null(saved);
+		ft_free(saved);
 		return (line);
 	}
 	rest = ft_strdup(*saved + i);
 	free(*saved);
 	*saved = rest;
 	if (!rest)
-		return (ft_free_and_null(&line));
+		return (ft_free(&line));
 	return (line);
 }
 
-static char	*join_and_free(char *saved, char *buf)
+static char	*ft_join(char *saved, char *buf)
 {
 	char	*res;
 
@@ -54,14 +54,14 @@ static char	*join_and_free(char *saved, char *buf)
 	return (res);
 }
 
-static char	*read_and_store(int fd, char *saved)
+static char	*ft_read(int fd, char *saved)
 {
 	char	*buf;
 	int		bytes;
 
 	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
-		return (ft_free_and_null(&saved));
+		return (ft_free(&saved));
 	bytes = 1;
 	while (bytes > 0 && !ft_strchr(saved, '\n'))
 	{
@@ -69,14 +69,14 @@ static char	*read_and_store(int fd, char *saved)
 		if (bytes > 0)
 		{
 			buf[bytes] = '\0';
-			saved = join_and_free(saved, buf);
+			saved = ft_join(saved, buf);
 			if (!saved)
 				bytes = -1;
 		}
 	}
 	free(buf);
 	if (bytes < 0)
-		return (ft_free_and_null(&saved));
+		return (ft_free(&saved));
 	return (saved);
 }
 
@@ -86,8 +86,8 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || fd >= 4096 || BUFFER_SIZE <= 0)
 		return (NULL);
-	saved[fd] = read_and_store(fd, saved[fd]);
+	saved[fd] = ft_read(fd, saved[fd]);
 	if (!saved[fd])
 		return (NULL);
-	return (extract_line(&saved[fd]));
+	return (ft_cut(&saved[fd]));
 }
